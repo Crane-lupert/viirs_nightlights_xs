@@ -118,3 +118,64 @@ def extract_small_pilot(facilities: list[FacilityPoint], n_months: int = 3) -> p
     return extract_facility_monthly_means(
         facilities, start="2024-01-01", end=f"2024-{n_months:02d}-28"
     )
+
+
+def batch_monthly_extraction(
+    facilities: list[FacilityPoint],
+    start: str,
+    end: str,
+    buffer_m: int = 750,
+) -> pd.DataFrame:
+    """GEE monthly mean composite extraction with bulk reduceRegions per month.
+
+    Used by Phase 0 Day 3 (2018-2025) + Phase 1 full-sample (2012-2025) batches.
+    """
+    import time
+    ee = init_gee()
+    months = pd.date_range(start, end, freq="MS")
+    logger.info("GEE batch: %d facilities * %d months", len(facilities), len(months))
+
+    features = [
+        ee.Feature(
+            ee.Geometry.Point([fp.lon, fp.lat]).buffer(buffer_m),
+            {"firm": fp.firm, "facility_id": fp.facility_id},
+        )
+        for fp in facilities
+    ]
+    fc = ee.FeatureCollection(features)
+
+    rows: list[dict] = []
+    t0 = time.time()
+    for i, m0 in enumerate(months):
+        m_start = m0.strftime("%Y-%m-%d")
+        m_end = (m0 + pd.offsets.MonthEnd(0)).strftime("%Y-%m-%d")
+        monthly_img = (
+            ee.ImageCollection(VNP46A2_COLLECTION)
+            .filterDate(m_start, m_end)
+            .select([NTL_BAND, QF_BAND])
+            .mean()
+        )
+        reduced = monthly_img.reduceRegions(
+            collection=fc, reducer=ee.Reducer.mean(), scale=500,
+        )
+        try:
+            info = reduced.getInfo()
+        except Exception as e:
+            logger.warning("month %s failed: %s", m_start, str(e)[:100])
+            continue
+        for feat in info.get("features", []):
+            props = feat.get("properties", {})
+            rows.append({
+                "firm": props.get("firm"),
+                "facility_id": props.get("facility_id"),
+                "month": pd.Period(m_start[:7], freq="M"),
+                "ntl_mean": props.get(NTL_BAND),
+                "quality_mean": props.get(QF_BAND),
+            })
+        if (i + 1) % 12 == 0:
+            elapsed = time.time() - t0
+            eta = elapsed * (len(months) - i - 1) / (i + 1)
+            logger.info("month %d/%d (%s) -- elapsed %.1fs ETA %.1fs",
+                        i + 1, len(months), m_start, elapsed, eta)
+    logger.info("GEE batch done in %.1fs, rows=%d", time.time() - t0, len(rows))
+    return pd.DataFrame(rows)
