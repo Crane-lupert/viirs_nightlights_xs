@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Read(D:/vscode/viirs_nightlights_xs/**)",
+      "Edit(D:/vscode/viirs_nightlights_xs/**)",
+      "Write(D:/vscode/viirs_nightlights_xs/**)",
+      "Read(D:/vscode/portfolio-coordination/**)",
+      "Read(D:/vscode/meta-harness/**)",
+      "Read(D:/vscode/sec-edgar-daemon/**)",
+      "Read(D:/vscode/sentinel5p_no2_industrial_xs/**)",
+      "Bash(python*)",
+      "Bash(uv*)",
+      "Bash(pytest*)",
+      "Bash(git add*)",
+      "Bash(git commit*)",
+      "Bash(git status*)",
+      "Bash(git log*)",
+      "Bash(git diff*)",
+      "Bash(git show*)",
+      "Bash(git rev-parse*)",
+      "Bash(curl*)",
+      "Bash(wget*)",
+      "Bash(streamlit*)",
+      "Bash(jupyter*)",
+      "Bash(ls*)",
+      "Bash(cat*)",
+      "Bash(grep*)",
+      "Bash(find*)",
+      "Bash(head*)",
+      "Bash(tail*)",
+      "Bash(echo*)",
+      "Bash(mkdir*)",
+      "Bash(touch*)",
+      "Bash(cp*)",
+      "Bash(mv*)",
+      "Bash(gzip*)",
+      "Bash(unzip*)",
+      "Bash(wc*)",
+      "WebSearch",
+      "WebFetch"
+    ],
+    "deny": [
+      "Bash(gh*)",
+      "Bash(git push*)",
+      "Bash(rm -rf*)",
+      "WebFetch(api.anthropic.com)",
+      "WebFetch(claude.ai)",
+      "WebFetch(console.anthropic.com)"
+    ]
+  }
+}
