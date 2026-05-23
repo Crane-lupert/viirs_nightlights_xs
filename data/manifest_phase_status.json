@@ -1,0 +1,150 @@
+{
+  "project": "viirs_nightlights_xs",
+  "project_alias": "Y16",
+  "pod": "Geographic Economic Activity (NEW 20번째 portfolio pod, 1st instance)",
+  "phase": 0,
+  "day": 0,
+  "status": "blocked_credentials_universe_y11_sibling",
+  "bootstrap_started_at_utc": "2026-05-23T23:21:00Z",
+  "bootstrap_blocked_at_utc": "2026-05-23T23:45:00Z",
+  "zero_llm_architecture_6th_instance": true,
+  "zero_llm_inheritance_chain": ["A4-killed", "Y3-killed", "Y1", "Y9-killed", "Y11-blocked-day0", "Y16-blocked-day0"],
+  "openrouter_spend_usd_cumulative": 0.0,
+  "openrouter_spend_cap_usd": 1.0,
+  "lt1_declared": false,
+  "lt1_reason_not_declared": "Cannot declare 168h budget while hard-blocked on credentials + universe + Y11 sibling Day 1 EOD",
+  "infrastructure_enforcement": {
+    "governance_4_7_1_no_api_keys_in_env": "PASS",
+    "governance_4_7_2_gh_push_deny": "PASS",
+    "webfetch_anthropic_deny": "PASS",
+    "webfetch_claude_ai_deny": "PASS",
+    "webfetch_console_anthropic_deny": "PASS",
+    "y11_sibling_read_access": "PASS"
+  },
+  "deps_installed": {
+    "core_deps": "OK",
+    "earthengine_api_pyproject_already": true,
+    "rasterio_pyproject_already": true,
+    "geopandas_pyproject_already": true,
+    "netcdf4_pyproject_already": true,
+    "rapidfuzz_pyproject_already": true,
+    "pyyaml_added_this_turn": true,
+    "filelock_added_this_turn": true,
+    "tenacity_added_this_turn": true,
+    "httpx_added_this_turn": true,
+    "shared_utils_import": "OK"
+  },
+  "endpoint_probes": {
+    "nasa_earthdata_urs": "HTTP/1.1 200 OK",
+    "nasa_black_marble": "HTTP/1.1 200 OK",
+    "gee_initialize": "SKIPPED — no credentials",
+    "eia_form_860": "HTTP/1.1 503 (Akamai HEAD block, expected — GET likely OK per Y11 audit lesson)",
+    "epa_frs": "HTTP/1.1 200 OK",
+    "sec_edgar_MSFT_with_ua": "HTTP/1.1 200 OK",
+    "aws_az_listing": "HTTP/1.1 200 OK",
+    "azure_regions": "HTTP/1.1 200 OK",
+    "gcp_locations": "HTTP/1.1 200 OK",
+    "bea_county_gdp": "HTTP/1.1 301 redirect (moved to /data/gdp/gdp-county-and-metropolitan-area/)",
+    "yfinance_26_tickers": "25 of 26 OK; $X (U.S. Steel) delisted post Nippon Steel acquisition 2025-06-18"
+  },
+  "geospatial_sanity": {
+    "shapely_overlay": "PASS (Point(0,0) on boundary returns False — strict interior, expected)",
+    "rasterio": "PASS",
+    "ee_module": "PASS",
+    "netcdf4": "PASS",
+    "scipy_ndimage_gaussian_vnp46a2_corrections_prerequisite": "PASS"
+  },
+  "hard_blockers": [
+    {
+      "id": "BLOCKER_1_NASA_EARTHDATA_GEE_CREDENTIALS_EMPTY",
+      "severity": "HARD",
+      "fields_empty": ["EARTHDATA_USERNAME", "EARTHDATA_PASSWORD", "GEE_SERVICE_ACCOUNT_JSON"],
+      "consequence": "Phase 0 Day 1 sub-tasks (a)(c)(d)(e) impossible; Phase 1 GEE full-sample batch impossible; P0-K1/K3/K5 CRITICAL gates cannot run",
+      "user_action": "Register at https://urs.earthdata.nasa.gov/ (free) + fill .env EARTHDATA_USERNAME/PASSWORD; create GCP project + register GEE + service account JSON + set GEE_SERVICE_ACCOUNT_JSON=<absolute-path>"
+    },
+    {
+      "id": "BLOCKER_2_UNIVERSE_INTERNAL_INCONSISTENCY",
+      "severity": "HARD",
+      "detail": "CLAUDE.md §1.15 enumerates 19 firms × 5 industries but text says '~50 firms × 4 industries'; no industry has ≥5 firms (max 4); P0-K6 Y3 sibling check '≥3 industries each ≥5 firms' structurally impossible with current enumeration",
+      "enumerated_firms": 19,
+      "enumerated_industries": ["steel (NUE/STLD/X/CLF — 4)", "retail (WMT/TGT/COST/HD — 4)", "REIT (EQIX/DLR/IRM — 3)", "hyperscaler (MSFT/AMZN/GOOG/META — 4)", "logistics (FDX/UPS/XPO/JBHT — 4)"],
+      "consequence": "P0-K6 Y3 sibling check pre-failure; F1-1 sample-ample ~7200 firm-month claim becomes ~2850 (40% of claim, still > F1-1 strict 20)",
+      "user_action": "Choose recovery: (A) expand each industry to ≥5 firms (recommended — closest to '~50 firms' intent), (B) relax P0-K6 to ≥3 firms-per-industry, (C) facility-level sub-rollup, (D) drop steel+REIT (insufficient)",
+      "recommended": "A"
+    },
+    {
+      "id": "BLOCKER_3_X_DELISTED_NIPPON_STEEL_2025_06_18",
+      "severity": "HARD",
+      "ticker": "X",
+      "event": "U.S. Steel acquired by Nippon Steel — merger closed 2025-06-18, ticker delisted from NYSE",
+      "consequence": "Steel industry drops 4 → 3 firms; compounds BLOCKER_2",
+      "user_action": "Bundle with BLOCKER_2 recovery option A (adding CMC + ZEUS + MTUS absorbs X-loss)"
+    },
+    {
+      "id": "BLOCKER_4_Y11_SIBLING_DAY1_EOD_NOT_AVAILABLE",
+      "severity": "HARD",
+      "detail": "Y11 (sentinel5p_no2_industrial_xs) itself blocked at Day 0 (D:/vscode/sentinel5p_no2_industrial_xs/audits/2026-05-23-Y11-phase0-day0-bootstrap-blocked.md); data/cache/ is EMPTY (no NO2 facility z-score parquet produced)",
+      "consequence": "P0-K4 Y11 overlap diversification check (사용자 명시 risk awareness validation) cannot run empirically — overlapping firms (~10-15 industrial) Y11 NO2 z-score data not produced yet",
+      "user_action": "Resolve Y11 BLOCKER_1+BLOCKER_2 FIRST (per launch directive 'Y11 launching first 확인'); after Y11 Phase 0 Day 1 produces data/cache/no2_facility_z.parquet, Y16 P0-K4 unblocked"
+    },
+    {
+      "id": "BLOCKER_5_ENV_MISSING_EIA_BEA_GEE_KEY_PATH",
+      "severity": "MEDIUM",
+      "detail": "Launch directive Step 1 lists EARTHDATA_USERNAME + EARTHDATA_PASSWORD + GEE_SERVICE_ACCOUNT + GEE_PRIVATE_KEY_PATH + EIA_API_KEY + BEA_API_KEY; .env.example only has EARTHDATA_USERNAME + EARTHDATA_PASSWORD + GEE_SERVICE_ACCOUNT_JSON (3 fields missing)",
+      "consequence": "EIA + BEA bulk CSV download workarounds exist (no API key needed); GEE_PRIVATE_KEY_PATH unnecessary if GEE_SERVICE_ACCOUNT_JSON points to full JSON",
+      "user_action": "Optional — add EIA_API_KEY + BEA_API_KEY for granular API access (faster, smaller payloads), or rely on bulk CSV fallback"
+    }
+  ],
+  "warnings": [
+    {
+      "id": "WARN_1_EIA_503_AKAMAI",
+      "description": "EIA HEAD probes 503-block by Akamai; real GET with retry+UA needed in eia_form_860_loader.py",
+      "user_action": "No action — note in loader implementation"
+    },
+    {
+      "id": "WARN_2_BEA_301_REDIRECT",
+      "description": "BEA county GDP URL 301 redirect to /data/gdp/gdp-county-and-metropolitan-area/",
+      "user_action": "Follow-redirect or update URL in loader"
+    },
+    {
+      "id": "WARN_3_CLOU_SHORT_HISTORY",
+      "description": "CLOU cloud ETF only 1687 obs (started 2019-09-12) — Layer D tech-capex baseline 4-component fallback pre-2019 (use NDX+QQQ+SKYY+VNQ when CLOU NA)",
+      "user_action": "No action — note in Layer D baseline implementation"
+    },
+    {
+      "id": "WARN_4_META_IPO_2012_05",
+      "description": "META IPO 2012-05-18 vs sample start 2012-04-01 — 33 daily obs missing in window head, minor",
+      "user_action": "None"
+    },
+    {
+      "id": "WARN_5_VIRTUAL_ENV_MISMATCH",
+      "description": "uv warns VIRTUAL_ENV=c:\\python313 stale; uv correctly uses .venv (harmless)",
+      "user_action": "Optional — unset VIRTUAL_ENV in shell startup"
+    }
+  ],
+  "files_modified_this_turn": [
+    "pyproject.toml (added pyyaml + filelock + tenacity + httpx for shared_utils)",
+    "uv.lock (regenerated)",
+    ".venv/ (created)",
+    "audits/2026-05-23-Y16-phase0-day0-bootstrap-blocked.md (new)",
+    "data/manifest_phase_status.json (this file)"
+  ],
+  "no_src_python_modules_written": true,
+  "no_src_reason": "Per launch directive Step 1 'Missing 시 사용자 보고 + Stop' + avoid premature implementation before universe + credential decisions (BLOCKER_2 universe expansion decision affects firm_universe_builder.py / coverage_10k_check.py / y11_overlap_diversification_check.py implementations)",
+  "scoop_re_check_1_status": "DEFERRED until Phase 0 Day 1 starts (per launch §4 schedule)",
+  "skill_invocations_status": "DEFERRED until credentials resolved (karpathy-guidelines + drift-watchdog + abandon-criteria + protected-long-task all queued for Day 1)",
+  "bayesian_prior_unchanged": {
+    "layer_a_locked_pct": "20-25",
+    "frozen_two_layer_pct": "30-40",
+    "abandoned_pre_phase0_attribution_coverage_meng_y11_overlap_pct": "25-30",
+    "abandoned_pre_phase0_endogeneity_pct": "5-10",
+    "other_pct": "15-20"
+  },
+  "next_action_user_required": [
+    "(A) Fill .env EARTHDATA_USERNAME + EARTHDATA_PASSWORD + GEE_SERVICE_ACCOUNT_JSON",
+    "(B) Decide universe recovery BLOCKER_2 + BLOCKER_3 (recommended option A: expand each industry to ≥5 firms, e.g. steel + CMC/ZEUS/MTUS, retail + KR/LOW/LULU, REIT + COR/AMT/PSA, hyperscaler + ORCL/CRM/IBM, logistics + CHRW/ODFL/EXPD); update CLAUDE.md §1.15 + README.md universe list",
+    "(C) Optional — add EIA_API_KEY + BEA_API_KEY + canonicalize .env.example (or rely on bulk-CSV fallback)",
+    "(D) Resolve Y11 BLOCKER_1+BLOCKER_2 FIRST (Y11 Phase 0 Day 1 EOD must produce data/cache/no2_facility_z.parquet before Y16 P0-K4 can run)",
+    "Then re-launch Y16 autopilot — bootstrap resumes from Step 4 (endpoint probes / geospatial / deps already PASS)"
+  ]
+}

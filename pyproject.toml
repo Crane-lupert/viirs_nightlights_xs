@@ -26,6 +26,10 @@ dependencies = [
     "netCDF4>=1.6",
     "rapidfuzz>=3.0",
     "earthengine-api>=0.1.400",
+    "pyyaml>=6.0",
+    "filelock>=3.13",
+    "tenacity>=8.2",
+    "httpx>=0.27",
 ]
 
 [project.optional-dependencies]
