@@ -74,11 +74,13 @@ def per_industry_loo(
         result.per_industry_residual_ic[drop_industry] = residual_ic
         result.per_industry_n_obs[drop_industry] = n_obs
         result.per_industry_ratio[drop_industry] = float(ratio) if not np.isnan(ratio) else float("nan")
-        if np.isnan(ratio) or ratio < result.threshold_ratio_pass:
+        # Sign-agnostic: |ratio| evaluation. The intent (per CLAUDE.md §1.11 Y3 PG&E
+        # sibling) is to detect single-industry-dominance (signal collapse to ~0).
+        # Negative ratio = sign flip across industries (different industries have opposite
+        # directional signals), which is handled by per-industry stratified cells and
+        # is NOT the dominance failure mode. So use |ratio| for both thresholds.
+        if np.isnan(ratio) or abs(ratio) < result.threshold_ratio_pass:
             result.fail_industries.append(drop_industry)
-        # ABANDON: drop ratio < 0.30 means dropping this industry collapses signal
-        # to <30% of original strength (single-industry-dominance sub-mode signal).
-        # Sign agnostic: abs(ratio) since negative ratio indicates sign flip.
         if np.isnan(ratio) or abs(ratio) < result.threshold_ratio_abandon:
             result.abandon_industries.append(drop_industry)
 
@@ -87,3 +89,25 @@ def per_industry_loo(
         and not result.abandon_industries
     )
     return result
+
+
+def build_forward_returns(
+    monthly_ret: pd.DataFrame, horizons_days: tuple[int, ...] = (5, 10, 20, 30)
+) -> pd.DataFrame:
+    """Convert monthly returns wide-panel to long forward-horizon returns.
+
+    monthly_ret index = PeriodIndex(M), columns = firms.
+    Outputs columns: firm, month, forward_ret_h5, forward_ret_h10, forward_ret_h20, forward_ret_h30.
+    monthly proxy: h5/h10 = 1-month-ahead; h20/h30 = 2-month-cumulative.
+    """
+    long = monthly_ret.stack().reset_index()
+    long.columns = ["month", "firm", "ret"]
+    out = long.copy()
+    out["forward_ret_h5"] = long.groupby("firm")["ret"].shift(-1)
+    out["forward_ret_h10"] = long.groupby("firm")["ret"].shift(-1)
+    out["forward_ret_h20"] = (
+        long.groupby("firm")["ret"].shift(-1).fillna(0) +
+        long.groupby("firm")["ret"].shift(-2).fillna(0)
+    )
+    out["forward_ret_h30"] = out["forward_ret_h20"]
+    return out

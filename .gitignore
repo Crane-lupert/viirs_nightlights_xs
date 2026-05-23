@@ -20,7 +20,8 @@ data/facility_db/
 data/inbox/
 data/viirs_archive/
 data/manifest_openrouter_spend.jsonl
-data/lookahead_lock.json
+# data/lookahead_lock.json INTENTIONALLY tracked in git per CLAUDE.md §1.26
+# post-hoc verifiable via `git log -p data/lookahead_lock.json`
 audits/cache/
 .vscode/
 .idea/

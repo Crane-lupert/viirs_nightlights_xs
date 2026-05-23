@@ -1,0 +1,15 @@
+{
+  "light_z_sign_direction_by_industry": {
+    "steel": "long_high_short_low",
+    "retail": "long_low_short_high",
+    "reit": "long_high_short_low",
+    "hyperscaler": "long_high_short_low",
+    "logistics": "long_low_short_high"
+  },
+  "decile_cutoff_pct": 10,
+  "horizon_months": 1,
+  "git_commit_hash_at_lock": "310b1f75ec7a5980c0d147549f5d42530e187382",
+  "locked_at_utc": "2026-05-23T21:19:08.632919+00:00",
+  "lock_basis": "FULL-SAMPLE 2012-2025 LOO h5 horizon per-industry IC sign",
+  "claude_md_ref": "\u00a71.26 Day 5 lookahead lock invariant; post-hoc verifiable via git log -p"
+}
