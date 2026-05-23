@@ -13,6 +13,12 @@ data/cache/
 data/raw/
 data/viirs_raw/
 data/facility_gis/
+data/bea_county_gdp/
+data/eia_archive/
+data/gee_cache/
+data/facility_db/
+data/inbox/
+data/viirs_archive/
 data/manifest_openrouter_spend.jsonl
 data/lookahead_lock.json
 audits/cache/

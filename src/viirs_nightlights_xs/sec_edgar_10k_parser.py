@@ -174,30 +174,40 @@ def html_to_text(html: str) -> str:
     return soup.get_text(" ", strip=True)
 
 
+def _count_states_in_text(section_text: str, section_label: str) -> list[FacilityMention]:
+    if not section_text:
+        return []
+    counts: dict[str, int] = {}
+    for m in STATE_REGEX.finditer(section_text):
+        state_full = m.group(1)
+        counts[state_full] = counts.get(state_full, 0) + 1
+    for m in STATE_ABBR_REGEX.finditer(section_text):
+        abbr = m.group(1)
+        for full, ab in US_STATES.items():
+            if ab == abbr:
+                counts[full] = counts.get(full, 0) + 1
+                break
+    return [FacilityMention(state=s, abbr=US_STATES[s], count_hint=c, item_section=section_label)
+            for s, c in counts.items() if c >= 1]
+
+
 def parse_facility_mentions(html: str) -> tuple[list[FacilityMention], list[FacilityMention]]:
     """Extract state mentions from Item 2 Property + Item 7 MD&A sections."""
     text = html_to_text(html)
     item2 = _extract_section(text, ITEM2_START_RE, ITEM3_START_RE)
     item7 = _extract_section(text, ITEM7_START_RE, ITEM7A_START_RE)
+    return _count_states_in_text(item2, "item2_property"), _count_states_in_text(item7, "item7_mda")
 
-    def _count_states(section_text: str, section_label: str) -> list[FacilityMention]:
-        if not section_text:
-            return []
-        counts: dict[str, int] = {}
-        for m in STATE_REGEX.finditer(section_text):
-            state_full = m.group(1)
-            counts[state_full] = counts.get(state_full, 0) + 1
-        for m in STATE_ABBR_REGEX.finditer(section_text):
-            abbr = m.group(1)
-            # map back to full name
-            for full, ab in US_STATES.items():
-                if ab == abbr:
-                    counts[full] = counts.get(full, 0) + 1
-                    break
-        return [FacilityMention(state=s, abbr=US_STATES[s], count_hint=c, item_section=section_label)
-                for s, c in counts.items() if c >= 1]
 
-    return _count_states(item2, "item2_property"), _count_states(item7, "item7_mda")
+def parse_facility_mentions_fallback_whole_doc(html: str, min_count: int = 3) -> list[FacilityMention]:
+    """Fallback: whole-document state mention scan for firms where section extraction yields 0.
+
+    Threshold min_count ≥ 3 reduces false positives from incidental state mentions
+    (e.g. lawyer addresses, brand names). Tagged with section='whole_doc_fallback'.
+    """
+    text = html_to_text(html)
+    mentions = _count_states_in_text(text, "whole_doc_fallback")
+    return [m for m in mentions if m.count_hint >= min_count]
 
 
 def parse_firm_10k(ticker: str) -> FirmTenK:
@@ -209,6 +219,10 @@ def parse_firm_10k(ticker: str) -> FirmTenK:
     html = fetch_10k_html(cik, accession)
     item2_m, item7_m = parse_facility_mentions(html)
     all_m = item2_m + item7_m
+    if not all_m:
+        # Fallback: whole-document state mention scan (Item 2 may use table formats
+        # my section extractor misses, especially retail/logistics with store lists)
+        all_m = parse_facility_mentions_fallback_whole_doc(html, min_count=3)
     return FirmTenK(
         ticker=ticker, cik=cik, accession=accession, filing_date=filing_date,
         mentions=all_m, coverage_ok=len(all_m) > 0,

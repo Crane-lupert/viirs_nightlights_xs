@@ -65,6 +65,13 @@ def load_eia_860_plants(cache_dir: Path = Path("data/cache")) -> pd.DataFrame:
             if c in df.columns]
     df = df[keep].copy()
     df["state"] = df["state"].astype(str).str.strip().str.upper()
+    if "lat" in df.columns:
+        df["lat"] = pd.to_numeric(df["lat"], errors="coerce")
+        df["lon"] = pd.to_numeric(df["lon"], errors="coerce")
+    if "plant_code" in df.columns:
+        df["plant_code"] = pd.to_numeric(df["plant_code"], errors="coerce").astype("Int64")
+    if "utility_id" in df.columns:
+        df["utility_id"] = pd.to_numeric(df["utility_id"], errors="coerce").astype("Int64")
     cache.parent.mkdir(parents=True, exist_ok=True)
     df.to_parquet(cache, compression="snappy")
     logger.info("EIA 860 plants cached rows=%d -> %s", len(df), cache)
