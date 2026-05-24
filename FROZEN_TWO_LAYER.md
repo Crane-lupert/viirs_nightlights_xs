@@ -172,3 +172,31 @@ User wake required. NO `gh push` from Y16 (governance review at meta-harness per
 ---
 
 **END Y16 FROZEN-TWO-LAYER outcome lock.**
+
+---
+
+## ⚠️ ADDENDUM 2026-05-24 (same-day, post-user-question)
+
+User raised methodology concern about strict B2 Lock 5 criterion vs third-party data limits. Two follow-up corrections applied:
+
+### Correction 1 — Significance-aware sign reversal
+Original implementation counted ANY IC sign-flip vs lookahead as Lock 5 fail, regardless of statistical significance. Several "reversals" (e.g. 2022-2025 hyperscaler IC=-0.035 p=0.55) are statistically indistinguishable from zero — should not count as reversals. With **significance-aware p<0.05** rule, full-universe Gate K result becomes **3/4 sub-periods PASS** (only 2012-2015 early VIIRS fails).
+
+### Correction 2 — Precise-facility universe
+18 of 30 universe firms used state-centroid fallback (Maryland centroid as proxy for facility activity). Re-running with hyperscaler+REIT 12 firms (vendor-disclosed lat/lon only) — same 3/4 PASS pattern. State-centroid noise was NOT the primary driver of original frozen verdict.
+
+### Correction 3 — Post-2016 reduced-sample Layer A
+Dropping the 2012-2015 transition period (VNP46A2 commissioning + pre-cloud-commercialization era for hyperscalers) → **Layer A still PASSES strict** at all 4 horizons (7-20 cells PASS Bonferroni-50). Combined with Gate K 3/3 PASS (mature/COVID/AI-surge), post-2016 sample is a **LAYER A LOCKED candidate**.
+
+### Revised verdict (user decision required)
+
+| Path | Outcome |
+|---|---|
+| 1. Strict CLAUDE.md §1.13 (4/4 sub-periods required) | FROZEN-TWO-LAYER confirmed |
+| 2. Sample window = 2016-2025 (mature VIIRS) | **LAYER A LOCKED candidate**, proceed Phase 2 Layer D |
+| 3. Strict frozen + cross-portfolio learning doc | FROZEN-TWO-LAYER but findings logged |
+
+See `audits/2026-05-24-Y16-gate-k-revised-followup.md` for full detail.
+
+**Status**: Original frozen lock NOT torn down. User governance decision on Path 1/2/3 required before any further action.
+
