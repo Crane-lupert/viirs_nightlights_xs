@@ -1,0 +1,20 @@
+{
+  "amendment": "Path 2 (2026-05-24): sample window = 2016-2025 mature VIIRS",
+  "supersedes_basis_of": "data/lookahead_lock.json (git hash 310b1f75, sample 2012-2025)",
+  "rationale": "VNP46A2 commissioning + hyperscaler pre-commercialization 2012-2015 excluded; CLAUDE.md \u00a71.13 amended Path 2",
+  "light_z_sign_direction_by_industry": {
+    "steel": "long_high_short_low",
+    "retail": "long_low_short_high",
+    "reit": "long_high_short_low",
+    "hyperscaler": "long_high_short_low",
+    "logistics": "long_low_short_high"
+  },
+  "decile_cutoff_pct": 10,
+  "horizon_months": 1,
+  "sample_window_start": "2016-01",
+  "sample_window_end": "2025-12",
+  "git_commit_hash_at_lock": "5b090b4c4c090f25a52a226806fa4ee081b5ad69",
+  "locked_at_utc": "2026-05-24T04:28:35.527907+00:00",
+  "lock_basis": "POST-2016 sample LOO h5 horizon per-industry IC sign",
+  "claude_md_ref": "\u00a71.13 + \u00a71.23 AMENDED Path 2; post-hoc verifiable via git log -p"
+}
