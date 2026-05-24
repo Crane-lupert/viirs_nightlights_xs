@@ -228,3 +228,21 @@ Prior trajectory:
 ---
 
 **END Y16 LAYER A LOCKED (Path 2 amendment, with Gate L caveat) outcome.**
+
+---
+
+## ⛔ ADDENDUM 2026-05-24 (same-day, post-WRDS-verification) — THIS DOCUMENT SUPERSEDED
+
+User raised cherry-pick concern + requested WRDS daily data + universe expansion + adaptive hedging. Critical follow-up checks invalidated this LAYER_A_LOCKED claim:
+
+- **WRDS CRSP daily** (institutional-grade, 30/30 firms, 2,264 trading days 2016-2024) loaded
+- **True T+5/T+10/T+20/T+30 trading-day** forward returns computed (vs prior monthly proxy)
+- **Multiple testing correction (Bonferroni-40)** applied
+- **Block-bootstrap 95% CI** on hedged Sharpe
+
+**Result**: Hyperscaler hedged Sharpe collapsed from +1.09 (monthly proxy claim) → **-0.44 at T+20 trading days (true daily)**. NO industry × horizon combination passes Bonferroni-40 significance.
+
+**Final outcome**: see `FROZEN_TWO_LAYER_FINAL.md` (this LAYER_A_LOCKED.md is now SUPERSEDED but preserved as immutable methodology record).
+
+The +1.09 monthly hedged Sharpe was a **monthly-aggregation calendar-boundary artifact**, not robust VIIRS alpha. User's cherry-pick concern was empirically correct.
+
