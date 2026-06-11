@@ -22,7 +22,9 @@ logger = logging.getLogger(__name__)
 
 
 def _load_shared_utils_entity_matcher():
-    sys.path.insert(0, "d:/vscode/portfolio-coordination/shared-utils")
+    import os
+    shared_root = os.environ.get("SHARED_UTILS_ROOT", "../shared-utils")
+    sys.path.insert(0, shared_root)
     from shared_utils import entity_matcher  # noqa: E402
     return entity_matcher
 

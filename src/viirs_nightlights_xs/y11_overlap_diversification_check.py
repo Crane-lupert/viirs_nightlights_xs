@@ -23,7 +23,7 @@ from scipy.stats import spearmanr
 
 logger = logging.getLogger(__name__)
 
-INBOX_PATH = Path("D:/vscode/viirs_nightlights_xs/data/inbox")
+INBOX_PATH = Path(__file__).resolve().parents[2] / "data" / "inbox"
 Y11_EXPECTED_FILENAME_PATTERNS: tuple[str, ...] = (
     "no2_facility_z.parquet",
     "y11_no2_facility_z.parquet",

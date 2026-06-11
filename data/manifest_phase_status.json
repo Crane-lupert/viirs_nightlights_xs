@@ -93,11 +93,11 @@
     "y11_sibling_read_access": "PASS"
   },
   "credentials_status": {
-    "nasa_earthdata": "PASS — earthaccess login OK, VNP46A2 granule search OK (fawkes4700)",
-    "gee_y16_dedicated_sa": "PASS — viirs-gee-autopilot@geminicli-464819 Service Usage Consumer granted; NASA/VIIRS/002/VNP46A2 5192 granules accessible (2012-01-19 to 2026-05-21)",
-    "eia_api": "PASS — d2Vp7W4CQZ... 40-char key",
-    "bea_api": "DISCONTINUED — bulk CSV fallback only (사용자 알림 2026-05-24)",
-    "env_gee_project_id_mismatch": "NOTED — .env GEE_PROJECT_ID=geminicli but actual project=geminicli-464819; code auto-extracts from SA JSON, .env field unused"
+    "nasa_earthdata": "PASS — earthaccess login OK, VNP46A2 granule search OK (credentials redacted)",
+    "gee_y16_dedicated_sa": "PASS — Service Usage Consumer granted; NASA/VIIRS/002/VNP46A2 5192 granules accessible (2012-01-19 to 2026-05-21) (project ID redacted)",
+    "eia_api": "PASS — 40-char key verified (redacted)",
+    "bea_api": "DISCONTINUED — bulk CSV fallback only",
+    "env_gee_project_id_mismatch": "NOTED — .env GEE_PROJECT_ID placeholder vs actual project (both redacted); code auto-extracts from SA JSON, .env field unused"
   },
   "universe_lock_option_a_2026_05_24": {
     "total_firms": 30,
