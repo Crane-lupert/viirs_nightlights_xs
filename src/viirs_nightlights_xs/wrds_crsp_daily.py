@@ -4,7 +4,7 @@ Sources WRDS courier dump:
   - crsp_a_stock.dsenames (PERMNO ↔ ticker mapping, ~2.6 MB)
   - crsp_a_stock.dsf (daily stock returns, 2 GB compressed)
 
-Pattern lineage: passive_active_flow_disagreement_llm/wrds_courier_adapter.py
+Pattern lineage: prior portfolio adapter
 """
 from __future__ import annotations
 
