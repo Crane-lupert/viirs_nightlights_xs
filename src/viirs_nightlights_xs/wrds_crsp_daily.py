@@ -17,7 +17,7 @@ import pandas as pd
 
 logger = logging.getLogger(__name__)
 
-WRDS_DUMP: Final[Path] = Path("e:/wrds-data-courier/output/dump")
+WRDS_DUMP: Final[Path] = Path("<wrds-dump>/output/dump")
 DSENAMES = WRDS_DUMP / "crsp_a_stock.dsenames.csv.gz"
 DSF = WRDS_DUMP / "crsp_a_stock.dsf.csv.gz"
 

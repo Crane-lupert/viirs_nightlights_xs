@@ -19,7 +19,7 @@
 | 2.c | shared_utils import (atomic_io, rigor_checks, checkpoint, entity_matcher) | PASS |
 | 3.a | §4.7.2 governance Bash(gh\*) deny | PASS |
 | 3.b | Zero-LLM 6th instance WebFetch deny (api.anthropic.com / claude.ai / console.anthropic.com) | PASS |
-| 3.c | Y11 sibling Read access (Read(D:/vscode/sentinel5p_no2_industrial_xs/\*\*)) | PASS |
+| 3.c | Y11 sibling Read access (Read(<internal>/sentinel5p_no2_industrial_xs/\*\*)) | PASS |
 | 3.d | §4.7.1 .env no API keys (OPENROUTER_API_KEY / GITHUB_TOKEN absent) | PASS |
 | 4.a | NASA Earthdata HEAD (urs.earthdata.nasa.gov) | PASS — HTTP 200 |
 | 4.b | NASA Black Marble HEAD (blackmarble.gsfc.nasa.gov) | PASS — HTTP 200 |
@@ -83,8 +83,8 @@
 ### BLOCKER_4: Y11 sibling Phase 0 Day 1 EOD facility z-score data not available (Y11 also blocked at Day 0)
 - **Severity**: HARD (P0-K4 사용자 명시 CRITICAL gate pre-failure)
 - **Detail**:
-  - D:/vscode/sentinel5p_no2_industrial_xs/audits/2026-05-23-Y11-phase0-day0-bootstrap-blocked.md exists
-  - D:/vscode/sentinel5p_no2_industrial_xs/data/cache/ exists but is EMPTY (no Y11 NO2 facility z-score parquet)
+  - <internal>/sentinel5p_no2_industrial_xs/audits/2026-05-23-Y11-phase0-day0-bootstrap-blocked.md exists
+  - <internal>/sentinel5p_no2_industrial_xs/data/cache/ exists but is EMPTY (no Y11 NO2 facility z-score parquet)
   - Y11 manifest_phase_status.json status: `blocked_credentials_and_universe` (mirror of Y16 blocker_1+blocker_2)
 - **Consequence**: P0-K4 Y11 overlap diversification check (사용자 명시 risk awareness validation) cannot run empirically — overlapping firms (~10-15 industrial firms) Y11 NO2 z-score data not produced yet
 - **User action**: resolve Y11 BLOCKER_1+BLOCKER_2 FIRST (Y11 launches first per launch directive Step 1 "Y11 launching first 확인"), then Y11 Phase 0 Day 1 produces data/cache/no2_facility_z.parquet, then Y16 P0-K4 can run
@@ -165,7 +165,7 @@ Prior **does not shift** until credentials + universe resolved + Y11 Day 1 EOD a
 1. **(A) Fill .env**: `EARTHDATA_USERNAME` + `EARTHDATA_PASSWORD` (free register at https://urs.earthdata.nasa.gov/) + `GEE_SERVICE_ACCOUNT_JSON=<absolute-path>` (GCP project + GEE registration https://earthengine.google.com/signup)
 2. **(B) Decide universe recovery for BLOCKER_2 + BLOCKER_3** (recommended option A: expand each industry to ≥5 firms; absorbs X-delisting); update CLAUDE.md §1.15 + README.md universe list + .env.example comment block
 3. **(C) Optionally add EIA_API_KEY + BEA_API_KEY** to .env.example + .env (bulk-CSV fallback works without)
-4. **(D) Resolve Y11 BLOCKER_1+BLOCKER_2 first** (Y11 launches first per launch directive); after Y11 Phase 0 Day 1 EOD produces `D:/vscode/sentinel5p_no2_industrial_xs/data/cache/no2_facility_z.parquet`, then Y16 can run P0-K4
+4. **(D) Resolve Y11 BLOCKER_1+BLOCKER_2 first** (Y11 launches first per launch directive); after Y11 Phase 0 Day 1 EOD produces `<internal>/sentinel5p_no2_industrial_xs/data/cache/no2_facility_z.parquet`, then Y16 can run P0-K4
 5. **Then re-launch Y16 autopilot** — bootstrap will resume from Step 4 (endpoint probes already PASS, geospatial already PASS, deps already installed) and proceed to Phase 0 Day 1 sub-tasks (a)-(f)
 
 ---
@@ -186,7 +186,7 @@ Prior **does not shift** until credentials + universe resolved + Y11 Day 1 EOD a
 - §4.7.1 .env no API keys: PASS (no OPENROUTER_API_KEY, no GITHUB_TOKEN in .env)
 - §4.7.2 .claude/settings.json Bash(gh*) deny: PASS
 - Zero-LLM 6th instance architecture WebFetch deny: PASS (api.anthropic.com + claude.ai + console.anthropic.com all in deny list)
-- Y11 sibling Read access: PASS (Read(D:/vscode/sentinel5p_no2_industrial_xs/**) in allow list)
+- Y11 sibling Read access: PASS (Read(<internal>/sentinel5p_no2_industrial_xs/**) in allow list)
 - portfolio-coordination shared_utils import: PASS (atomic_io + rigor_checks + checkpoint + entity_matcher all importable after pyyaml + filelock + tenacity + httpx add)
 
 ---

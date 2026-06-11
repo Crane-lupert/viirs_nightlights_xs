@@ -165,7 +165,7 @@ Additional Day 2 work:
 ## Co-pod delivery (Y16 correlation)
 
 Per project memory `project_y16_correlation_delivery`:
-- After Day 1 EOD complete: copy `data/cache/no2_facility_zscore_day1_pilot_2023.parquet` + this EOD markdown to `D:/vscode/viirs_nightlights_xs/inbox/`
+- After Day 1 EOD complete: copy `data/cache/no2_facility_zscore_day1_pilot_2023.parquet` + this EOD markdown to `<internal>/viirs_nightlights_xs/inbox/`
 - Include INDEX.md describing column dictionary + data scope (13 facilities × 2023 annual z-score)
 - Triggered immediately after this audit lands
 

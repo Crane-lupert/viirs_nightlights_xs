@@ -5,7 +5,7 @@ Spearman correlation across overlapping firms (steel + REIT industrial subset).
 
 DEFERRED-PENDING-Y11-DAY1-EOD (2026-05-24 사용자 결정).
 - Y11 사이블링 자체가 Day 0 blocked, no NO2 facility z-score data yet.
-- Y11 결과물은 D:/vscode/viirs_nightlights_xs/data/inbox/ 에 사용자가 넣어둘 예정.
+- Y11 결과물은 <internal>/viirs_nightlights_xs/data/inbox/ 에 사용자가 넣어둘 예정.
 - Phase 1 entry 전까지 Y11 data 없으면 conservative fallback: assume overlap > 0.7
   → auto-trigger scope reduce (steel drop, retain retail+REIT+hyperscaler+logistics).
 

@@ -6,7 +6,7 @@
   "day": "9-12 + WRDS-verification",
   "status": "FROZEN_TWO_LAYER_FINAL_wrds_crsp_daily_confirmed (Path 2 LAYER_A_LOCKED claim invalidated)",
   "wrds_crsp_daily_load_at_utc": "2026-05-24T14:47:00Z",
-  "wrds_courier_path": "e:/wrds-data-courier/output/dump/",
+  "wrds_courier_path": "<wrds-dump>/output/dump/",
   "wrds_data_used": "crsp_a_stock.dsf (2GB), crsp_a_stock.dsenames",
   "permno_mapping_verified_30_of_30_firms": true,
   "true_daily_horizon_hyperscaler_hedged_sharpe": {"T_plus_5": -2.22, "T_plus_10": -0.77, "T_plus_20": -0.44, "T_plus_30": 0.06},
@@ -118,7 +118,7 @@
     "obs_per_firm_full_sample": 3457
   },
   "p0_k4_y11_overlap_status": "DEFERRED_PENDING_Y11_DAY1_EOD",
-  "p0_k4_inbox_path": "D:/vscode/viirs_nightlights_xs/data/inbox/",
+  "p0_k4_inbox_path": "<internal>/viirs_nightlights_xs/data/inbox/",
   "p0_k4_conservative_fallback": "If Y11 NO2 facility z-score not arrived by Phase 1 entry: conservative assumption overlap > 0.7 → auto-trigger scope reduce (steel drop; retain retail+REIT+hyperscaler+logistics = 24 firms × 4 industries × 6 firms)",
   "phase0_day1_sub_tasks": {
     "a_earthdata_gee_verify": "PASS — NASA Earthdata earthaccess login + GEE VNP46A2 5192 granules + 5-facility 3-month pilot extraction non-null",

@@ -58,5 +58,5 @@ Governance (§4.7):
 - Y11 sibling repo Read access for P0-K4 overlap check
 - public push 시 사용자 meta-harness 복귀 + governance review
 
-Reference: D:/vscode/meta-harness/audits/2026-05-23-Y16-*
+Reference: <internal>/meta-harness/audits/2026-05-23-Y16-*
 See CLAUDE.md.

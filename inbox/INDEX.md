@@ -48,7 +48,7 @@ This file.
 ## Reproduction in Y11 repo
 
 ```bash
-cd D:/vscode/sentinel5p_no2_industrial_xs
+cd <internal>/sentinel5p_no2_industrial_xs
 PYTHONIOENCODING=utf-8 uv run python scripts/day1_smoke_p0_k2.py
 # Outputs in data/cache/, including no2_facility_zscore_day1_pilot_2023.parquet
 ```
